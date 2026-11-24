@@ -73,7 +73,7 @@ require("lazy").setup({
 	require("plugins.undotree"),
 	require("plugins.scm"),
 	{
-		dir = "/Users/sriram/dev/local-review.nvim", -- https://github.com/ssundarraj/local-review.nvim
+		dir = vim.fn.expand("~/dev/local-review.nvim"), -- https://github.com/ssundarraj/local-review.nvim
 		config = function()
 			require("local_review").setup({
 				keymaps = {
@@ -98,6 +98,8 @@ require("lazy").setup({
 			})
 		end,
 	},
+}, {
+	rocks = { enabled = false }, -- None of the configured plugins require LuaRocks.
 })
 
 vim.cmd.colorscheme(colortheme.selected_theme)
