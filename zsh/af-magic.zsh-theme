@@ -17,7 +17,7 @@ afmagic_dashes() {
 
 # Primary prompt: dashed separator, directory, and VCS information.
 PS1="${FG[237]}\${(l.\$(afmagic_dashes)..-.)}%{$reset_color%}
-${FG[032]}%~\$(git_prompt_info)\$(hg_prompt_info) ${FG[105]}%(!.#.»)%{$reset_color%} "
+${FG[075]}${IS_DEVBOX+☁️ }${FG[032]}%~\$(git_prompt_info)\$(hg_prompt_info) ${FG[105]}%(!.#.»)%{$reset_color%} "
 PS2="%{$fg[red]%}\\ %{$reset_color%}"
 
 ZSH_THEME_GIT_PROMPT_PREFIX=" ${FG[075]}(${FG[078]}"
