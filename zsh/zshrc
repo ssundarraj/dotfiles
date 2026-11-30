@@ -2,6 +2,9 @@
 
 zsh_dotfiles_dir=${${(%):-%N}:A:h}
 
+# Prefer user-installed tools over older system packages.
+export PATH="$HOME/.local/bin:$PATH"
+
 # Oh My Zsh is installed outside this repo. Default path here:
 ZSH=${ZSH:-$HOME/.oh-my-zsh}
 
