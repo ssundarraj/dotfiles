@@ -26,11 +26,15 @@ Bring the current PR or PR stack to a clean, ready-to-submit state while pausing
      - Any **bot** comment that significantly changes behavior, public APIs/contracts, architecture, or scope, or where the suggestion looks questionable.
    - Apply auto-fixable bot comments on the owning branch, restack child branches on top, and push.
 
-4. **Fix CI failures**
+4. **Mark PRs ready for review**
+   - Unless the user explicitly asks to keep a PR in draft, mark each draft PR ready for review in base-to-tip order with `gh pr ready <PR>`, after completing applicable focused local verification. Babysitting authorizes this transition; do not ask for separate confirmation.
+   - Verify each PR is no longer a draft. Marking ready can trigger CI and review automation, so check those results in the next step before reporting completion.
+
+5. **Fix CI failures**
    - Check failing CI jobs across the stack via `gh pr checks` and inspect failure logs.
    - Fix real failures on the owning branch, run focused local verification, restack child branches, and push.
    - If a failure is clearly flaky/infra and unrelated to the diff, rerun or note it explicitly.
 
-5. **Report status**
-   - Summarize each PR in stack order (CI status, rebase status, and whether it is ready to submit).
+6. **Report status**
+   - Summarize each PR in stack order (draft/ready-for-review status, CI status, rebase status, and whether it is ready to submit).
    - List every flagged comment (human comments and major bot comments) with PR link, author, file/line, summary, and a proposed action, then wait for approval before making those edits.
