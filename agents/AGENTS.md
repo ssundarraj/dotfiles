@@ -11,5 +11,5 @@
   snippet when it helps explain the answer.
 
 - On cloud dev boxes, use the system scheduler when native scheduling is unavailable. Have it ping
-  the agent thread with minimal contex. Just a couple words will do. The agent thread should contain
+  the agent thread with basically no contex. Just a couple words will do. The agent thread should contain
   context on why it it being woken up.
