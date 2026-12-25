@@ -29,12 +29,20 @@ find "${skills_dir}" -mindepth 1 -maxdepth 1 -type d | sort | while IFS= read -r
   done
 done
 
-# Assemble ~/.codex/AGENTS.md from shared dotfiles AGENTS.md + optional machine-local overrides.
-{
-  cat "${agents_dir}/AGENTS.md"
-  if [[ -f "${codex_dir}/AGENTS.local.md" ]]; then
-    printf '\n'
-    cat "${codex_dir}/AGENTS.local.md"
-  fi
-} > "${codex_dir}/AGENTS.md"
-printf 'Wrote %s\n' "${codex_dir}/AGENTS.md"
+# Assemble global instruction files from shared dotfiles AGENTS.md + optional machine-local overrides.
+target_instruction_files=(
+  "${codex_dir}/AGENTS.md"
+  "${HOME}/.claude/CLAUDE.md"
+  "${HOME}/.gemini/config/AGENTS.md"
+)
+
+agents_content="$(cat "${agents_dir}/AGENTS.md")"
+if [[ -f "${codex_dir}/AGENTS.local.md" ]]; then
+  agents_content+=$'\n\n'"$(cat "${codex_dir}/AGENTS.local.md")"
+fi
+
+for target_file in "${target_instruction_files[@]}"; do
+  mkdir -p "$(dirname "${target_file}")"
+  printf '%s\n' "${agents_content}" > "${target_file}"
+  printf 'Wrote %s\n' "${target_file}"
+done
